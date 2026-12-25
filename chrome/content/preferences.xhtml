@@ -1,0 +1,38 @@
+<section xmlns="http://www.w3.org/1999/xhtml"
+  id="mindmap-next-preferences" class="main-section"
+  onload="Zotero_Preferences.getScope('zotero-mindmap-next-preferences').MindmapNextPreferences.init(this)"
+  style="max-width:620px;min-width:0;">
+  <h2>AI 接口</h2>
+  <p>支持 Chat Completions 兼容接口。在这里保存后，导图侧栏会直接使用最新配置。</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
+    <label for="mindmap-ai-endpoint" style="display:grid;gap:5px;">接口地址
+      <input id="mindmap-ai-endpoint" type="url" placeholder="https://服务地址/v1"
+        style="box-sizing:border-box;width:100%;min-width:0;padding:7px;" />
+    </label>
+    <div style="font-size:12px;">填写服务商提供的 API 基础地址（包含所需的 /v1 路径），或完整的 /chat/completions 地址。本机服务可使用 HTTP。</div>
+    <label for="mindmap-ai-model" style="display:grid;gap:5px;">模型名称
+      <input id="mindmap-ai-model" type="text" placeholder="服务商提供的模型 ID"
+        style="box-sizing:border-box;width:100%;min-width:0;padding:7px;" />
+    </label>
+    <label for="mindmap-ai-key" style="display:grid;gap:5px;">API Key（仅本次会话）
+      <input id="mindmap-ai-key" type="password" autocomplete="off"
+        style="box-sizing:border-box;width:100%;min-width:0;padding:7px;" />
+    </label>
+    <div style="font-size:12px;line-height:1.6;">接口地址和模型名称会记住。API Key 仅保存在内存中，重启 Zotero 后需要重新填写，不会写入导图笔记。不需要密钥的本机接口可留空。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button id="mindmap-ai-save" type="button">保存 AI 设置</button>
+      <button id="mindmap-ai-forget" type="button">清除会话密钥</button>
+    </div>
+    <div id="mindmap-ai-settings-status" role="status" aria-live="polite" style="min-height:1.5em;overflow-wrap:anywhere;"></div>
+  </div>
+  <h2 style="margin-top:26px;">外部 AI 直接修改</h2>
+  <p>允许本机可运行脚本的 AI（如 Codex、Claude Code）直接读取和更新导图，无需导出/导入 JSON。启用后，连接令牌保存在 Zotero 配置目录；请勿分享连接文件。</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="mindmap-bridge-enable" type="button">启用本地 AI 连接</button>
+      <button id="mindmap-bridge-rotate" type="button">重新生成连接令牌</button>
+      <button id="mindmap-bridge-disable" type="button">关闭连接</button>
+    </div>
+    <div id="mindmap-bridge-status" role="status" aria-live="polite" style="min-height:1.5em;overflow-wrap:anywhere;white-space:pre-wrap;"></div>
+  </div>
+</section>

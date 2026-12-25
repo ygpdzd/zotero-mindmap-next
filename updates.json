@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "zotero-mindmap-next@local": {
+      "updates": [
+        {
+          "version": "0.1.109",
+          "update_link": "https://github.com/ygpdzd/zotero-mindmap-next/releases/download/v0.1.109/zotero-mindmap-next-0.1.109.xpi",
+          "update_hash": "sha256:cb590068d8576eb43372eb1791b416f8b1457312dd54bc5de87f50b85f3b02b6",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "10.0.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}\n
