@@ -2,6 +2,11 @@ var MindmapNextPreferences = {
   init(root) {
     if (!root || root.dataset.initialized) return;
     root.dataset.initialized = 'true';
+    const order = root.querySelector('#mindmap-annotation-order');
+    const orderPref = 'mindmapNext.annotationOrder';
+    order.value = Zotero.Prefs.get(orderPref) || 'quote-first';
+    if (!order.value) order.value = 'quote-first';
+    order.addEventListener('change', () => Zotero.Prefs.set(orderPref, order.value));
     const endpoint = root.querySelector('#mindmap-ai-endpoint');
     const model = root.querySelector('#mindmap-ai-model');
     const key = root.querySelector('#mindmap-ai-key');

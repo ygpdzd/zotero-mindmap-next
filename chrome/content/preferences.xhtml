@@ -2,7 +2,16 @@
   id="mindmap-next-preferences" class="main-section"
   onload="Zotero_Preferences.getScope('zotero-mindmap-next-preferences').MindmapNextPreferences.init(this)"
   style="max-width:620px;min-width:0;">
-  <h2>AI 接口</h2>
+  <h2>拖入 PDF 标注</h2>
+  <label for="mindmap-annotation-order" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">节点内容
+    <select id="mindmap-annotation-order" style="padding:4px 8px;">
+      <option value="quote-first">原文 + 批注</option>
+      <option value="comment-first">批注 + 原文</option>
+      <option value="comment-only">仅批注</option>
+    </select>
+  </label>
+  <p style="font-size:12px;">仅影响新拖入的标注。没有批注时使用原文。</p>
+  <h2 style="margin-top:26px;">AI 接口</h2>
   <p>支持 Chat Completions 兼容接口。在这里保存后，导图侧栏会直接使用最新配置。</p>
   <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
     <label for="mindmap-ai-endpoint" style="display:grid;gap:5px;">接口地址

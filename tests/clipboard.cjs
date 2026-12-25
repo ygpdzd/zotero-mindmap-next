@@ -844,4 +844,27 @@ test('custom templates are persisted independently and capped to safe fields', (
   assert.equal(list.length, 1); assert.equal(list[0].id, id); assert.equal(list[0].name, '自定义模板'); assert.equal(list[0].group, '论文阅读'); assert.equal(list[0].description, '可复用结构');
   tree.children[0].text = 'changed'; assert.equal(list[0].tree.children[0].text, '方法');
   assert.equal(custom.getMindmapTemplates().filter(item => !item.builtin).length, 1);
-});\n
+});
+test('PDF annotation drops follow live preferences and keep their PDF target', () => {
+  let mode;
+  const parse = vm.runInNewContext(source.slice(source.indexOf('const getTransferValues ='), source.indexOf('const readClipboardFile =')) + '\nparseDropReference', {
+    Zotero: {
+      Prefs: { get: key => key === 'mindmapNext.annotationOrder' ? mode : undefined },
+      Items: { get: id => id === 42 ? { id, key: 'PDF' } : null }
+    }
+  });
+  function drop(text, comment) {
+    const annotation = { attachmentItemID: 42, key: 'ANN', position: { pageIndex: 2 }, text, comment };
+    const node = parse({ dataTransfer: clipboard({ 'zotero/annotation': JSON.stringify([annotation]) }) });
+    assert.equal(node.ref, 'zotero://open-pdf/library/items/PDF?annotation=ANN&page=3');
+    return node.text;
+  }
+  assert.equal(drop('原文', '批注'), '原文 — 批注');
+  mode = 'comment-first';
+  assert.equal(drop('原文', '批注'), '批注 — 原文');
+  mode = 'comment-only';
+  assert.equal(drop('原文', '批注'), '批注');
+  assert.equal(drop('原文', '  '), '原文');
+  mode = 'quote-first';
+  assert.equal(drop('', '批注'), '批注');
+});

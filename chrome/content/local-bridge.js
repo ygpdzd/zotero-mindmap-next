@@ -60,7 +60,7 @@ var MindmapNextLocalBridge = class {
       }
       let result;
       switch (data.action) {
-        case 'status': result = { protocol: 1, enabled: true, pluginVersion: '0.1.109' }; break;
+        case 'status': result = { protocol: 1, enabled: true, pluginVersion: '0.1.110' }; break;
         case 'current': {
           const seen = new Set();
           result = { maps: [...this.getViews()].map(view => view.note()).filter(note => note?.id && !seen.has(note.id) && seen.add(note.id)).map(note => this.metadata(note)) };

@@ -2532,7 +2532,10 @@ async function startup({ rootURI }, reason) {
                 const quote = String(annotation.text || '').trim();
                 const comment = String(annotation.comment || '').trim();
                 const pageLabel = String(annotation.pageLabel || '').trim();
-                const title = [quote, comment].filter(Boolean).join(' — ')
+                const order = Zotero.Prefs.get('mindmapNext.annotationOrder');
+                const parts = order === 'comment-only' ? [comment || quote]
+                  : order === 'comment-first' ? [comment, quote] : [quote, comment];
+                const title = parts.filter(Boolean).join(' — ')
                   || `${annotation.type || '注释'}${pageLabel ? ` · 第 ${pageLabel} 页` : ''}`;
                 const pageIndex = Number(annotation.position?.pageIndex);
                 const annotationKey = annotation.key || annotation.id || '';
@@ -5211,4 +5214,4 @@ function renderMindmapAttachmentHTML(tree, title, escapeHTML, noteMarker, encode
   const visual = `<header class="mindmap-header"><h1>${escapeHTML(title)}</h1><p class="mindmap-note">思维导图</p></header><main class="mindmap-canvas">${svgParts.join('')}</main>`;
   if (fragment) return `${style}${visual}`;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="zotero-mindmap-next" content="1"><title>${escapeHTML(title)}</title>${style}</head><body>${visual}<!--${noteMarker}${encodedPayload}--><pre class="mindmap-data" data-zotero-mindmap-payload="1">${escapeHTML(json)}</pre></body></html>`;
-}\n
+}
